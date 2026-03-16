@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src * 'unsafe-inline' 'unsafe-eval'; script-src * 'unsafe-inline' 'unsafe-eval'; connect-src * 'unsafe-inline'; img-src * data: blob: 'unsafe-inline'; frame-src *; style-src * 'unsafe-inline';">
+    <meta name="description"
+        content="Contattaci — Hair Love Parrucchieri. Inviaci un messaggio, trovaci a Napoli in Via della Moda 12, o consulta le nostre FAQ.">
+    <meta name="keywords"
+        content="contatti parrucchiere napoli, indirizzo Hair Love parrucchieri, telefono salone napoli, orari parrucchiere napoli">
+    <meta property="og:title" content="Contattaci — Hair Love Parrucchieri">
+    <meta property="og:description"
+        content="Siamo qui per prenderci cura della tua bellezza. Contatta Hair Love Parrucchieri.">
+    <meta property="og:image" content="https://hairloveparrucchieri.it/images/logo.png">
+    <meta property="og:url" content="https://hairloveparrucchieri.it/contatti.html">
+    <link rel="canonical" href="https://hairloveparrucchieri.it/contatti.html">
+    <title>Contattaci — Hair Love Parrucchieri</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chat.css">
+</head>
+
+<body>
+
+    <!-- ═══ NAVBAR ═══ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><img src="images/logo.png" alt="Hair Love Logo"
+                    style="height: 50px; width: auto;"></a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="servizi.html">Servizi</a>
+                <a href="team.html">Team</a>
+                <a href="prenotazioni.html">Prenotazioni</a>
+                <a href="contatti.html" class="active">Contatti</a>
+                <a href="prenotazioni.html" class="nav-cta">
+                    <span class="material-symbols-outlined" style="font-size:1rem">calendar_month</span>
+                    Prenota Ora
+                </a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══ PAGE HERO ═══ -->
+    <section class="page-hero">
+        <div class="section-tag">Contattaci</div>
+        <h1>Contattaci</h1>
+        <p>Siamo qui per prenderci cura della tua bellezza e regalarti un momento di puro benessere.</p>
+    </section>
+
+    <!-- ═══ CONTACT INFO CARDS ═══ -->
+    <section class="section" style="padding-top:0">
+        <div class="section-container">
+            <div class="contact-info-grid">
+                <div class="contact-info-card reveal fade-up">
+                    <h4>Indirizzo</h4>
+                    <p>Via S. Eligio, 36, 80133 Napoli (NA)</p>
+                </div>
+                <div class="contact-info-card reveal fade-up delay-100">
+                    <span class="material-symbols-outlined">call</span>
+                    <h4>Telefono / WhatsApp</h4>
+                    <p>+39 393 244 2655</p>
+                </div>
+                <div class="contact-info-card reveal fade-up delay-200">
+                    <span class="material-symbols-outlined">mail</span>
+                    <h4>Email</h4>
+                    <p>info@hairloveparrucchieri.it</p>
+                </div>
+                <div class="contact-info-card reveal fade-up delay-300">
+                    <span class="material-symbols-outlined">schedule</span>
+                    <h4>Orari</h4>
+                    <h4>Orari</h4>
+                    <p>Lun: 09:00-19:30 · Mar-Ven: 08:30-19:30 · Sab: 08:30-19:00</p>
+                </div>
+            </div>
+
+            <!-- ═══ CONTACT FORM + FAQ ═══ -->
+            <div class="contact-layout">
+
+                <!-- Contact Form -->
+                <div class="form-card reveal fade-right delay-200">
+                    <h2>Inviaci un messaggio</h2>
+                    <p class="form-subtitle">Compila il form sottostante, ti risponderemo al più presto.</p>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName">Nome</label>
+                                <input type="text" id="contactName" class="form-input" placeholder="Il tuo nome"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Email</label>
+                                <input type="email" id="contactEmail" class="form-input" placeholder="email@esempio.it"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Oggetto</label>
+                            <input type="text" id="contactSubject" class="form-input"
+                                placeholder="Oggetto del messaggio">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Messaggio</label>
+                            <textarea id="contactMessage" class="form-input" rows="5"
+                                placeholder="Scrivi il tuo messaggio..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            Invia Messaggio
+                        </button>
+                    </form>
+                </div>
+
+                <!-- FAQ Section -->
+                <div class="reveal fade-left delay-300">
+                    <h2
+                        style="font-size:1.5rem; font-weight:700; color:var(--color-white); margin-bottom:1.5rem; display:flex; align-items:center; gap:0.5rem;">
+                        <span class="material-symbols-outlined" style="color:var(--color-gold)">help</span>
+                        Domande Frequenti
+                    </h2>
+                    <div class="faq-section">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h4>Come posso prenotare un appuntamento?</h4>
+                                <span class="material-symbols-outlined">expand_more</span>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    Puoi prenotare direttamente dalla nostra pagina <a href="prenotazioni.html"
+                                        style="color:var(--color-accent)">Prenotazioni</a>, tramite WhatsApp al +39 393
+                                    244
+                                    2655, oppure inviandoci un messaggio tramite il form di contatto. Ti confermeremo
+                                    l'appuntamento via messaggio.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h4>Quali metodi di pagamento accettate?</h4>
+                                <span class="material-symbols-outlined">expand_more</span>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    Accettiamo tutte le principali carte di credito e debito (Visa, Mastercard, American
+                                    Express), contanti e Satispay. Per i trattamenti premium è disponibile anche il
+                                    pagamento rateale.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h4>Posso cancellare o modificare la prenotazione?</h4>
+                                <span class="material-symbols-outlined">expand_more</span>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    Sì, puoi cancellare o modificare la tua prenotazione fino a 24 ore prima
+                                    dell'appuntamento contattandoci telefonicamente o via email senza alcun costo
+                                    aggiuntivo.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h4>Offrite consulenze gratuite?</h4>
+                                <span class="material-symbols-outlined">expand_more</span>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    Assolutamente sì! Offriamo una consulenza iniziale gratuita di 15 minuti per
+                                    discutere il look desiderato, consigliare i trattamenti più adatti e creare un piano
+                                    personalizzato.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h4>I vostri prodotti sono biologici?</h4>
+                                <span class="material-symbols-outlined">expand_more</span>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    Sì, utilizziamo esclusivamente prodotti biologici certificati e cruelty-free. Le
+                                    nostre linee di trattamento sono a base di ingredienti naturali, oli essenziali e
+                                    formulazioni vegane.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h4>Avete un parcheggio disponibile?</h4>
+                                <span class="material-symbols-outlined">expand_more</span>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    Il salone è situato in Via S. Eligio 36, Napoli (zona Piazza Mercato). È facilmente
+                                    raggiungibile con i mezzi pubblici ed è circondato da diverse opzioni di parcheggio.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo">
+                    <img src="images/logo.png" alt="Hair Love Logo"
+                        style="height: 40px; width: auto; margin-bottom: 1rem;">
+                </a>
+                <p>Hair Love Parrucchieri: L'eccellenza dell'hairstyling nel cuore di Napoli. Specialisti in BlondeMe,
+                    Keratina, allungamenti, pieghe e tagli.</p>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/HairLoveParrucchieri" target="_blank" rel="noopener"
+                        class="social-icon" aria-label="Facebook"><span
+                            class="material-symbols-outlined">share</span></a>
+                    <a href="https://www.instagram.com/hairloveparrucchieri" target="_blank" rel="noopener"
+                        class="social-icon" aria-label="Instagram"><span
+                            class="material-symbols-outlined">photo_camera</span></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Esplora</h4>
+                <ul>
+                    <li><a href="index.html">La Nostra Storia</a></li>
+                    <li><a href="servizi.html">Servizi Esclusivi</a></li>
+                    <li><a href="team.html">Stilisti Esperti</a></li>
+                    <li><a href="#"
+                            onclick="event.preventDefault(); window.showToast ? window.showToast('Carte Regalo — Prossimamente!','info') : alert('Carte Regalo — Prossimamente!')">Carte
+                            Regalo</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Orari di Apertura</h4>
+                <ul>
+                    <li>Lun: 09:00 - 19:30</li>
+                    <li>Mar - Ven: 08:30 - 19:30</li>
+                    <li>Sabato: 08:30 - 19:00</li>
+                    <li>Domenica: Chiuso</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contattaci</h4>
+                <div class="footer-contact-item">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <span>Via S. Eligio, 36, 80133 Napoli NA</span>
+                </div>
+                <div class="footer-contact-item">
+                    <span class="material-symbols-outlined">call</span>
+                    <span>+39 393 244 2655</span>
+                </div>
+                <div class="footer-contact-item">
+                    <span class="material-symbols-outlined">mail</span>
+                    <span>info@hairloveparrucchieri.it</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom" style="display:flex; flex-direction:column; gap:0.5rem; align-items:center;">
+            <div style="display:flex; gap:1.5rem; flex-wrap:wrap; justify-content:center;">
+                <span>© <span class="copyright-year">2024</span> Hair Love Parrucchieri. Tutti i diritti
+                    riservati.</span>
+                <span>P.IVA: 01234567890</span>
+            </div>
+            <div style="display:flex; gap:1rem;">
+                <a href="privacy-policy.html"
+                    style="color:var(--text-muted); text-decoration:none; font-size:0.85rem; transition:0.3s;">Privacy &
+                    Cookie Policy</a>
+                <a href="privacy-policy.html#termini"
+                    style="color:var(--text-muted); text-decoration:none; font-size:0.85rem; transition:0.3s;">Termini e
+                    Condizioni</a>
+                <span style="font-size:0.8rem;">Designed with ♥ in Napoli</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+
+</html>

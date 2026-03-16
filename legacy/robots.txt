@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /gestisci-prenotazione.html
+
+Sitemap: https://hairloveparrucchieri.it/sitemap.xml

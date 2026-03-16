@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src * 'unsafe-inline' 'unsafe-eval'; script-src * 'unsafe-inline' 'unsafe-eval'; connect-src * 'unsafe-inline'; img-src * data: blob: 'unsafe-inline'; frame-src *; style-src * 'unsafe-inline';">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Gestisci Prenotazione — Hair Love Parrucchieri</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chat.css">
+</head>
+
+<body>
+
+    <!-- ═══ NAVBAR ═══ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><img src="images/logo.png" alt="Hair Love Logo"
+                    style="height: 50px; width: auto;"></a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="servizi.html">Servizi</a>
+                <a href="team.html">Team</a>
+                <a href="prenotazioni.html">Prenotazioni</a>
+                <a href="contatti.html">Contatti</a>
+                <a href="prenotazioni.html" class="nav-cta">
+                    <span class="material-symbols-outlined" style="font-size:1rem">calendar_month</span>
+                    Prenota Ora
+                </a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══ PAGE HERO ═══ -->
+    <section class="page-hero">
+        <div class="section-tag">Gestione Prenotazione</div>
+        <h1>La tua prenotazione</h1>
+        <p>Visualizza i dettagli o annulla la tua prenotazione.</p>
+    </section>
+
+    <!-- ═══ MANAGE CONTENT ═══ -->
+    <section class="section">
+        <div class="section-container">
+            <div class="manage-container">
+
+                <!-- Loading -->
+                <div id="manageLoading" class="manage-card">
+                    <div style="padding: 2rem;">
+                        <span class="material-symbols-outlined"
+                            style="font-size: 3rem; color: var(--color-accent); animation: spin 1.5s linear infinite; display: block; margin-bottom: 1rem;">progress_activity</span>
+                        <p style="color: var(--color-text-muted);">Caricamento prenotazione...</p>
+                    </div>
+                </div>
+
+                <!-- Not Found -->
+                <div id="manageNotFound" class="manage-card" style="display: none;">
+                    <div style="padding: 2rem;">
+                        <span class="material-symbols-outlined"
+                            style="font-size: 3rem; color: var(--color-error); display: block; margin-bottom: 1rem;">error</span>
+                        <h2 style="color: var(--color-white); margin-bottom: 0.5rem;">Prenotazione non trovata</h2>
+                        <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Il link potrebbe essere
+                            scaduto o non valido.</p>
+                        <a href="prenotazioni.html" class="btn-primary">Prenota un Appuntamento</a>
+                    </div>
+                </div>
+
+                <!-- Booking Details -->
+                <div id="manageDetails" class="manage-card" style="display: none;">
+                    <h2>
+                        <span class="material-symbols-outlined"
+                            style="color: var(--color-accent); vertical-align: middle;">calendar_month</span>
+                        Dettagli Prenotazione
+                    </h2>
+                    <div style="margin-bottom: 1.5rem;">
+                        <span class="status-badge" id="statusBadge">In attesa</span>
+                    </div>
+                    <div id="bookingDetailsList"></div>
+                    <div class="manage-actions" id="manageActions">
+                        <button class="btn-cancel-booking" id="btnCancelBooking">
+                            <span class="material-symbols-outlined" style="font-size: 1rem;">cancel</span>
+                            Annulla Prenotazione
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cancelled Confirmation -->
+                <div id="manageCancelled" class="manage-card" style="display: none;">
+                    <div style="padding: 2rem;">
+                        <span class="material-symbols-outlined"
+                            style="font-size: 3rem; color: var(--color-error); display: block; margin-bottom: 1rem;">event_busy</span>
+                        <h2 style="color: var(--color-white); margin-bottom: 0.5rem;">Prenotazione Annullata</h2>
+                        <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">La tua prenotazione è stata
+                            annullata con successo.</p>
+                        <a href="prenotazioni.html" class="btn-primary">Prenota un Nuovo Appuntamento</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo">
+                    <img src="images/logo.png" alt="Hair Love Logo"
+                        style="height: 40px; width: auto; margin-bottom: 1rem;">
+                </a>
+                <p>Hair Love Parrucchieri: L'eccellenza dell'hairstyling nel cuore di Napoli.</p>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/HairLoveParrucchieri" target="_blank" rel="noopener"
+                        class="social-icon" aria-label="Facebook"><span
+                            class="material-symbols-outlined">share</span></a>
+                    <a href="https://www.instagram.com/hairloveparrucchieri" target="_blank" rel="noopener"
+                        class="social-icon" aria-label="Instagram"><span
+                            class="material-symbols-outlined">photo_camera</span></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Esplora</h4>
+                <ul>
+                    <li><a href="index.html">La Nostra Storia</a></li>
+                    <li><a href="servizi.html">Servizi Esclusivi</a></li>
+                    <li><a href="team.html">Stilisti Esperti</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contattaci</h4>
+                <div class="footer-contact-item">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <span>Via S. Eligio, 36, Napoli</span>
+                </div>
+                <div class="footer-contact-item">
+                    <span class="material-symbols-outlined">call</span>
+                    <span>+39 393 244 2655</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom" style="display:flex; flex-direction:column; gap:0.5rem; align-items:center;">
+            <span>© <span class="copyright-year">2024</span> Hair Love Parrucchieri. Tutti i diritti riservati.</span>
+            <span style="font-size:0.8rem;">Designed with ♥ in Napoli</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/gestisci-prenotazione.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+
+</html>

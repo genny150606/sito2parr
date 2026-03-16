@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src * 'unsafe-inline' 'unsafe-eval'; script-src * 'unsafe-inline' 'unsafe-eval'; connect-src * 'unsafe-inline'; img-src * data: blob: 'unsafe-inline'; frame-src *; style-src * 'unsafe-inline';">
+    <meta name="description"
+        content="Prenotazioni — Hair Love Parrucchieri. Prenota online il tuo appuntamento per un'esperienza di hair styling di lusso a Napoli.">
+    <meta name="keywords"
+        content="prenotazione parrucchiere online, appuntamento parrucchiere napoli, prenota salone bellezza">
+    <meta property="og:title" content="Prenota un Appuntamento — Hair Love Parrucchieri">
+    <meta property="og:description" content="Riserva il tuo momento di relax e bellezza presso Hair Love Parrucchieri.">
+    <meta property="og:image" content="https://hairloveparrucchieri.it/images/logo.png">
+    <meta property="og:url" content="https://hairloveparrucchieri.it/prenotazioni.html">
+    <link rel="canonical" href="https://hairloveparrucchieri.it/prenotazioni.html">
+    <title>Prenotazioni — Hair Love Parrucchieri</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
+</head>
+
+<body>
+
+    <!-- ═══ NAVBAR ═══ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><img src="images/logo.png" alt="Hair Love Logo"
+                    style="height: 50px; width: auto;"></a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="servizi.html">Servizi</a>
+                <a href="team.html">Team</a>
+                <a href="prenotazioni.html" class="active">Prenotazioni</a>
+                <a href="contatti.html">Contatti</a>
+                <a href="prenotazioni.html" class="nav-cta">
+                    <span class="material-symbols-outlined" style="font-size:1rem">calendar_month</span>
+                    Prenota Ora
+                </a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══ PAGE HERO ═══ -->
+    <section class="page-hero">
+        <div class="section-tag">Prenota il Tuo Appuntamento</div>
+        <h1>Prenota il tuo appuntamento</h1>
+        <p>Tre semplici passi per il tuo momento di bellezza.</p>
+    </section>
+
+    <!-- ═══ BOOKING WIZARD ═══ -->
+    <section class="section">
+        <div class="section-container">
+            <div class="wizard-container">
+
+                <!-- Progress Bar -->
+                <div class="wizard-progress">
+                    <div class="wizard-step-indicator active" data-step="1">
+                        <div class="step-number">1</div>
+                        <span class="step-label">Servizio</span>
+                    </div>
+                    <div class="step-connector" id="connector-1-2"></div>
+                    <div class="wizard-step-indicator disabled" data-step="2">
+                        <div class="step-number">2</div>
+                        <span class="step-label">Data & Stilista</span>
+                    </div>
+                    <div class="step-connector" id="connector-2-3"></div>
+                    <div class="wizard-step-indicator disabled" data-step="3">
+                        <div class="step-number">3</div>
+                        <span class="step-label">Conferma</span>
+                    </div>
+                </div>
+
+                <div class="wizard-layout">
+                    <!-- Main Content -->
+                    <div class="wizard-main">
+                        <div class="wizard-steps">
+
+                            <!-- STEP 1: Service Selection -->
+                            <div class="wizard-step active" id="wizard-step-1">
+                                <div class="step-header">
+                                    <h2>Scegli il tuo servizio</h2>
+                                    <p>Seleziona il trattamento che desideri</p>
+                                </div>
+                                <div class="service-select-grid" id="serviceSelectGrid">
+                                    <p style="color: var(--color-text-muted); text-align: center; grid-column: 1 / -1;">
+                                        Caricamento servizi...</p>
+                                </div>
+                                <div class="wizard-nav">
+                                    <div></div>
+                                    <button class="btn-next" id="btnStep1Next" disabled>
+                                        Avanti
+                                        <span class="material-symbols-outlined"
+                                            style="font-size:1.1rem">arrow_forward</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- STEP 2: Stylist, Date & Time -->
+                            <div class="wizard-step" id="wizard-step-2">
+                                <div class="step-header">
+                                    <h2>Scegli stilista e orario</h2>
+                                    <p>Seleziona il tuo stilista preferito, la data e l'orario</p>
+                                </div>
+
+                                <h3
+                                    style="font-size: 1rem; font-weight: 700; color: var(--color-white); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                    <span class="material-symbols-outlined"
+                                        style="color: var(--color-accent)">person</span>
+                                    Scegli il tuo stilista
+                                </h3>
+                                <div class="staff-select-grid" id="staffSelectGrid">
+                                    <p style="color: var(--color-text-muted);">Caricamento...</p>
+                                </div>
+
+                                <h3
+                                    style="font-size: 1rem; font-weight: 700; color: var(--color-white); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                    <span class="material-symbols-outlined"
+                                        style="color: var(--color-accent)">calendar_month</span>
+                                    Seleziona la data
+                                </h3>
+                                <input type="text" id="wizardDate" class="form-input"
+                                    placeholder="Seleziona una data..." style="margin-bottom: 1.5rem;">
+
+                                <h3
+                                    style="font-size: 1rem; font-weight: 700; color: var(--color-white); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                                    <span class="material-symbols-outlined"
+                                        style="color: var(--color-accent)">schedule</span>
+                                    Orario disponibile
+                                </h3>
+                                <div class="time-slots-grid" id="timeSlotsGrid">
+                                    <p
+                                        style="color: var(--color-text-muted); grid-column: 1 / -1; text-align: center; font-size: 0.9rem;">
+                                        Seleziona stilista e data per vedere gli orari disponibili</p>
+                                </div>
+
+                                <div class="wizard-nav">
+                                    <button class="btn-back" id="btnStep2Back">
+                                        <span class="material-symbols-outlined"
+                                            style="font-size:1.1rem">arrow_back</span>
+                                        Indietro
+                                    </button>
+                                    <button class="btn-next" id="btnStep2Next" disabled>
+                                        Avanti
+                                        <span class="material-symbols-outlined"
+                                            style="font-size:1.1rem">arrow_forward</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- STEP 3: Personal Details & Confirm -->
+                            <div class="wizard-step" id="wizard-step-3">
+                                <div class="step-header">
+                                    <h2>I tuoi dati</h2>
+                                    <p>Inserisci i tuoi dati per completare la prenotazione</p>
+                                </div>
+
+                                <form id="bookingForm" data-custom-submit="true">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="bookingName">Nome Completo</label>
+                                            <input type="text" id="bookingName" class="form-input"
+                                                placeholder="Mario Rossi" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="bookingPhone">Telefono</label>
+                                            <input type="tel" id="bookingPhone" class="form-input"
+                                                placeholder="+39 333 123 4567" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bookingEmail">Email</label>
+                                        <input type="email" id="bookingEmail" class="form-input"
+                                            placeholder="mario@email.com" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bookingNotes">Note Aggiuntive</label>
+                                        <textarea id="bookingNotes" class="form-input"
+                                            placeholder="Preferenze, richieste speciali..."></textarea>
+                                    </div>
+
+                                    <!-- Final Summary -->
+                                    <div class="booking-summary-card" id="finalSummary">
+                                        <h3>
+                                            <span class="material-symbols-outlined">receipt_long</span>
+                                            Riepilogo Prenotazione
+                                        </h3>
+                                        <div id="finalSummaryBody"></div>
+                                    </div>
+
+                                    <div class="wizard-nav">
+                                        <button type="button" class="btn-back" id="btnStep3Back">
+                                            <span class="material-symbols-outlined"
+                                                style="font-size:1.1rem">arrow_back</span>
+                                            Indietro
+                                        </button>
+                                        <button type="submit" class="btn-next" id="btnConfirm">
+                                            <span class="material-symbols-outlined"
+                                                style="font-size:1.1rem">check_circle</span>
+                                            Conferma Prenotazione
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- SUCCESS VIEW -->
+                            <div class="wizard-step" id="wizard-step-success">
+                                <div class="booking-success">
+                                    <div class="success-icon">
+                                        <span class="material-symbols-outlined">check_circle</span>
+                                    </div>
+                                    <h2>Prenotazione Confermata!</h2>
+                                    <p id="successMessage">Riceverai una email di conferma con tutti i dettagli. Puoi
+                                        gestire la tua prenotazione dal link sottostante.</p>
+                                    <a href="#" id="manageBookingLink" class="manage-link">
+                                        <span class="material-symbols-outlined">edit_calendar</span>
+                                        Gestisci la tua prenotazione
+                                    </a>
+                                    <div style="margin-top: 2rem;">
+                                        <a href="index.html" class="btn-secondary">
+                                            <span class="material-symbols-outlined" style="font-size:1rem">home</span>
+                                            Torna alla Home
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Sidebar Summary -->
+                    <div class="wizard-sidebar">
+                        <div class="booking-summary-card" id="sidebarSummary">
+                            <h3>
+                                <span class="material-symbols-outlined">receipt_long</span>
+                                Il Tuo Appuntamento
+                            </h3>
+                            <div id="sidebarSummaryBody">
+                                <p style="color: var(--color-text-muted); font-size: 0.9rem;">Seleziona un servizio per
+                                    iniziare</p>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-card" style="margin-top: 1rem;">
+                            <h3>
+                                <span class="material-symbols-outlined">schedule</span>
+                                Orari di Apertura
+                            </h3>
+                            <div class="hours-list">
+                                <div class="hours-item"><span class="hours-day">Lunedì</span><span
+                                        class="hours-time">09:00 – 19:30</span></div>
+                                <div class="hours-item"><span class="hours-day">Mar – Ven</span><span
+                                        class="hours-time">08:30 – 19:30</span></div>
+                                <div class="hours-item"><span class="hours-day">Sabato</span><span
+                                        class="hours-time">08:30 – 19:00</span></div>
+                                <div class="hours-item"><span class="hours-day">Domenica</span><span
+                                        class="hours-time hours-closed">Chiuso</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo">
+                    <img src="images/logo.png" alt="Hair Love Logo"
+                        style="height: 40px; width: auto; margin-bottom: 1rem;">
+                </a>
+                <p>Hair Love Parrucchieri: L'eccellenza dell'hairstyling nel cuore di Napoli. Specialisti in BlondeMe,
+                    Keratina, allungamenti, pieghe e tagli.</p>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/HairLoveParrucchieri" target="_blank" rel="noopener"
+                        class="social-icon" aria-label="Facebook"><span
+                            class="material-symbols-outlined">share</span></a>
+                    <a href="https://www.instagram.com/hairloveparrucchieri" target="_blank" rel="noopener"
+                        class="social-icon" aria-label="Instagram"><span
+                            class="material-symbols-outlined">photo_camera</span></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Esplora</h4>
+                <ul>
+                    <li><a href="index.html">La Nostra Storia</a></li>
+                    <li><a href="servizi.html">Servizi Esclusivi</a></li>
+                    <li><a href="team.html">Stilisti Esperti</a></li>
+                    <li><a href="#"
+                            onclick="event.preventDefault(); window.showToast ? window.showToast('Carte Regalo — Prossimamente!','info') : alert('Carte Regalo — Prossimamente!')">Carte
+                            Regalo</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Orari di Apertura</h4>
+                <ul>
+                    <li>Lun: 09:00 - 19:30</li>
+                    <li>Mar - Ven: 08:30 - 19:30</li>
+                    <li>Sabato: 08:30 - 19:00</li>
+                    <li>Domenica: Chiuso</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contattaci</h4>
+                <div class="footer-contact-item">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <span>Via S. Eligio, 36, 80133 Napoli NA</span>
+                </div>
+                <div class="footer-contact-item">
+                    <span class="material-symbols-outlined">call</span>
+                    <span>+39 393 244 2655</span>
+                </div>
+                <div class="footer-contact-item">
+                    <span class="material-symbols-outlined">mail</span>
+                    <span>info@hairloveparrucchieri.it</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom" style="display:flex; flex-direction:column; gap:0.5rem; align-items:center;">
+            <div style="display:flex; gap:1.5rem; flex-wrap:wrap; justify-content:center;">
+                <span>© <span class="copyright-year">2024</span> Hair Love Parrucchieri. Tutti i diritti
+                    riservati.</span>
+                <span>P.IVA: 01234567890</span>
+            </div>
+            <div style="display:flex; gap:1rem;">
+                <a href="privacy-policy.html"
+                    style="color:var(--text-muted); text-decoration:none; font-size:0.85rem; transition:0.3s;">Privacy &
+                    Cookie Policy</a>
+                <a href="privacy-policy.html#termini"
+                    style="color:var(--text-muted); text-decoration:none; font-size:0.85rem; transition:0.3s;">Termini e
+                    Condizioni</a>
+                <span style="font-size:0.8rem;">Designed with ♥ in Napoli</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/it.js"></script>
+    <script src="js/prenotazioni.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+
+</html>

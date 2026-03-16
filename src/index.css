@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-obsidian: #0D0D12;
+  --color-champagne: #C9A84C;
+  --color-ivory: #FAF8F5;
+  --color-slate: #2A2A35;
+}
+
+@layer base {
+  body {
+    @apply bg-obsidian text-ivory font-inter antialiased selection:bg-champagne/30 selection:text-white;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-inter tracking-tighter;
+  }
+}
+
+@layer components {
+  .noise-overlay {
+    @apply fixed inset-0 pointer-events-none z-[9999] opacity-[0.03];
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  .glass-panel {
+    @apply backdrop-blur-md bg-white/5 border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)];
+  }
+
+  .btn-magnetic {
+    @apply relative px-8 py-4 rounded-full font-medium transition-all duration-300 overflow-hidden isolate;
+  }
+
+  .btn-magnetic::before {
+    @apply content-[''] absolute inset-0 bg-current opacity-0 transition-opacity duration-300 -z-10;
+  }
+
+  .btn-magnetic:hover::before {
+    @apply opacity-10;
+  }
+
+  .shimmer-text {
+    @apply bg-clip-text text-transparent bg-[length:200%_auto] bg-gradient-to-r from-ivory via-champagne to-ivory animate-shimmer;
+  }
+}
+
+/* GSAP Smooth Scroll Setup */
+#root {
+  @apply min-h-[100dvh];
+}
