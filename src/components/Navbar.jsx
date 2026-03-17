@@ -17,13 +17,11 @@ export const Navbar = () => {
 
     useEffect(() => {
         const handleScroll = () => {
-            setIsScrolled(window.scrollY > 50);
+            setIsScrolled(window.scrollY > 80);
         };
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
-
-    const isHome = location.pathname === '/';
 
     const navItems = [
         { name: 'Servizi', path: '/servizi' },
@@ -32,54 +30,55 @@ export const Navbar = () => {
         { name: 'Contatti', path: '/contatti' }
     ];
 
+    const isActive = (path) => {
+        if (path.startsWith('/#')) return location.pathname === '/' && location.hash === path.slice(1);
+        return location.pathname === path;
+    };
+
     return (
-        <nav className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
+        <nav className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none" role="navigation" aria-label="Menu principale">
             <motion.div
                 initial={{ y: -100, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 className={cn(
-                    "flex items-center gap-8 px-6 py-3 rounded-full transition-all duration-500 pointer-events-auto",
+                    "flex items-center gap-8 px-6 py-3 rounded-full transition-all duration-300 pointer-events-auto",
                     isScrolled ? "glass-panel py-2" : "bg-transparent"
                 )}
             >
-                <div className="flex items-center gap-2">
+                <Link to="/" className="flex items-center gap-2" aria-label="Hair Love - Home">
                     <div className="w-8 h-8 bg-champagne rounded-full flex items-center justify-center font-playfair text-obsidian font-bold">H</div>
                     <span className="font-playfair font-bold text-xl tracking-tight hidden sm:block">Hair Love</span>
-                </div>
+                </Link>
 
                 <div className="hidden md:flex items-center gap-6">
                     {navItems.map((item) => (
-                        item.path.startsWith('#') ? (
-                            <a
-                                key={item.name}
-                                href={item.path}
-                                className="text-sm font-medium hover:text-champagne transition-colors"
-                            >
-                                {item.name}
-                            </a>
-                        ) : (
-                            <Link
-                                key={item.name}
-                                to={item.path}
-                                className="text-sm font-medium hover:text-champagne transition-colors"
-                            >
-                                {item.name}
-                            </Link>
-                        )
+                        <Link
+                            key={item.name}
+                            to={item.path}
+                            className={cn(
+                                "text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne rounded-md px-1",
+                                isActive(item.path) ? "text-champagne font-bold" : "hover:text-champagne"
+                            )}
+                            aria-current={isActive(item.path) ? 'page' : undefined}
+                        >
+                            {item.name}
+                        </Link>
                     ))}
                 </div>
 
                 <Link
                     to="/prenotazioni"
-                    className="btn-magnetic bg-champagne text-obsidian text-sm flex items-center gap-2"
+                    className="btn-magnetic bg-champagne text-obsidian text-sm flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                     <Calendar size={16} />
                     <span className="hidden sm:inline">Prenota Ora</span>
                 </Link>
 
                 <button
-                    className="md:hidden p-2 text-ivory"
+                    className="md:hidden p-2 text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne rounded-lg"
                     onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                    aria-expanded={isMobileMenuOpen}
+                    aria-label={isMobileMenuOpen ? 'Chiudi menu' : 'Apri menu'}
                 >
                     {isMobileMenuOpen ? <X /> : <Menu />}
                 </button>
@@ -95,21 +94,29 @@ export const Navbar = () => {
                         className="fixed inset-0 top-24 px-4 pointer-events-none flex flex-col items-center"
                     >
                         <div className="glass-panel w-full max-w-sm rounded-[2rem] p-8 space-y-6 pointer-events-auto">
-                            {['Servizi', 'Team', 'Protocollo', 'Contatti'].map((item) => (
-                                <a
-                                    key={item}
-                                    href={`#${item.toLowerCase()}`}
-                                    className="block text-2xl font-playfair hover:text-champagne transition-colors"
+                            {navItems.map((item) => (
+                                <Link
+                                    key={item.name}
+                                    to={item.path}
+                                    className={cn(
+                                        "block text-2xl font-playfair transition-colors",
+                                        isActive(item.path) ? "text-champagne font-bold" : "hover:text-champagne"
+                                    )}
                                     onClick={() => setIsMobileMenuOpen(false)}
+                                    aria-current={isActive(item.path) ? 'page' : undefined}
                                 >
-                                    {item}
-                                </a>
+                                    {item.name}
+                                </Link>
                             ))}
                             <hr className="border-white/10" />
-                            <button className="w-full btn-magnetic bg-champagne text-obsidian flex items-center justify-center gap-2 py-4">
+                            <Link
+                                to="/prenotazioni"
+                                className="w-full btn-magnetic bg-champagne text-obsidian flex items-center justify-center gap-2 py-4"
+                                onClick={() => setIsMobileMenuOpen(false)}
+                            >
                                 <Calendar size={20} />
                                 Prenota Ora
-                            </button>
+                            </Link>
                         </div>
                     </motion.div>
                 )}

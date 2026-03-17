@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, User, Clock, CheckCircle, ChevronRight, ChevronLeft, MapPin, Phone, Mail } from 'lucide-react';
+import { Calendar, User, Clock, CheckCircle, ChevronRight, ChevronLeft, MapPin, Phone, Mail, AlertCircle } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import Flatpickr from 'react-flatpickr';
 import 'flatpickr/dist/themes/dark.css';
 import { Italian } from 'flatpickr/dist/l10n/it.js';
+import toast from 'react-hot-toast';
 
 function cn(...inputs) {
     return twMerge(clsx(inputs));
@@ -25,6 +27,9 @@ export const Booking = () => {
     const [staff, setStaff] = useState([]);
     const [bookedTimes, setBookedTimes] = useState([]);
 
+    const [searchParams] = useSearchParams();
+    const [errors, setErrors] = useState({});
+
     const [bookingData, setBookingData] = useState({
         service: null,
         staff: null,
@@ -33,27 +38,42 @@ export const Booking = () => {
         name: '',
         phone: '',
         email: '',
-        notes: ''
+        notes: '',
+        gdpr_consent: false
     });
 
     useEffect(() => {
         const fetchData = async () => {
-            const { data: sData } = await supabase.from('products_services').select('*').order('name');
+            const { data: sData } = await supabase.from('products_services').select('*').eq('is_active', true).order('name');
             const { data: stData } = await supabase.from('staff').select('*').eq('is_active', true).order('name');
 
-            setServices(sData || [
+            const fetchedServices = sData || [
                 { id: 1, name: 'Taglio Couture', price: 65, duration_minutes: 60, category: 'Taglio' },
                 { id: 2, name: 'Balayage Signature', price: 120, duration_minutes: 120, category: 'Colore' },
                 { id: 3, name: 'Keratina Lux', price: 180, duration_minutes: 120, category: 'Trattamento' }
-            ]);
-            setStaff(stData || [
+            ];
+            const fetchedStaff = stData || [
                 { id: 1, name: 'Raffaele', role: 'Master Stylist' },
                 { id: 2, name: 'Genny', role: 'Colorista' },
                 { id: 3, name: 'Sara', role: 'Stylist' }
-            ]);
+            ];
+            setServices(fetchedServices);
+            setStaff(fetchedStaff);
+
+            // Pre-select from query params
+            const serviceId = searchParams.get('service');
+            const staffId = searchParams.get('staff');
+            if (serviceId) {
+                const found = fetchedServices.find(s => s.id === serviceId);
+                if (found) setBookingData(prev => ({ ...prev, service: found }));
+            }
+            if (staffId) {
+                const found = fetchedStaff.find(s => s.id === staffId);
+                if (found) setBookingData(prev => ({ ...prev, staff: found }));
+            }
         };
         fetchData();
-    }, []);
+    }, [searchParams]);
 
     useEffect(() => {
         if (bookingData.staff && bookingData.date) {
@@ -71,25 +91,39 @@ export const Booking = () => {
         }
     };
 
+    const validateStep3 = () => {
+        const newErrors = {};
+        if (!bookingData.name || bookingData.name.trim().length < 2) newErrors.name = 'Inserisci il tuo nome (almeno 2 caratteri)';
+        if (!bookingData.phone || !/^[+]?[0-9 ()-]{7,20}$/.test(bookingData.phone)) newErrors.phone = 'Inserisci un numero di telefono valido';
+        if (!bookingData.email || !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(bookingData.email)) newErrors.email = 'Inserisci un indirizzo email valido';
+        if (!bookingData.gdpr_consent) newErrors.gdpr = 'Devi acconsentire al trattamento dei dati';
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
+
     const handleConfirm = async () => {
+        if (!validateStep3()) return;
         setLoading(true);
         try {
             const { data, error } = await supabase.from('bookings').insert([{
-                customer_name: bookingData.name,
-                customer_phone: bookingData.phone,
-                customer_email: bookingData.email,
+                customer_name: bookingData.name.trim(),
+                customer_phone: bookingData.phone.trim(),
+                customer_email: bookingData.email.trim().toLowerCase(),
                 service_id: bookingData.service.id,
                 staff_id: bookingData.staff.id,
                 booking_date: bookingData.date,
                 booking_time: `${bookingData.time}:00`,
-                notes: bookingData.notes,
-                status: 'pending'
+                notes: bookingData.notes?.substring(0, 500) || '',
+                status: 'pending',
+                gdpr_consent: true,
+                gdpr_consent_date: new Date().toISOString()
             }]).select('confirmation_token').single();
 
             if (error) throw error;
             setStep('success');
+            toast.success('Prenotazione inviata con successo!');
         } catch (err) {
-            alert('Errore nella prenotazione. Riprova.');
+            toast.error('Errore nella prenotazione. Riprova.');
         } finally {
             setLoading(false);
         }
@@ -335,13 +369,42 @@ export const Booking = () => {
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-xs uppercase tracking-widest text-ivory/40">Note per lo Stylist</label>
+                                            <label htmlFor="notes" className="text-xs uppercase tracking-widest text-ivory/40">Note per lo Stylist</label>
                                             <textarea
+                                                id="notes"
                                                 value={bookingData.notes}
                                                 onChange={e => setBookingData({ ...bookingData, notes: e.target.value })}
+                                                maxLength={500}
                                                 className="w-full bg-white/5 border border-white/10 p-4 rounded-xl h-32 focus:outline-none focus:border-champagne"
                                                 placeholder="Preferenze o richieste particolari..."
                                             />
+                                            <div className="text-right text-[10px] text-ivory/20">{(bookingData.notes || '').length}/500</div>
+                                        </div>
+
+                                        {/* GDPR Consent */}
+                                        <div className="space-y-2 pt-4 border-t border-white/10">
+                                            <label className="flex items-start gap-3 cursor-pointer group">
+                                                <input
+                                                    type="checkbox"
+                                                    checked={bookingData.gdpr_consent}
+                                                    onChange={e => {
+                                                        setBookingData({ ...bookingData, gdpr_consent: e.target.checked });
+                                                        if (e.target.checked) setErrors(prev => ({ ...prev, gdpr: undefined }));
+                                                    }}
+                                                    className="mt-1 w-5 h-5 accent-champagne rounded flex-shrink-0"
+                                                />
+                                                <span className="text-sm text-ivory/60 group-hover:text-ivory/80 transition-colors">
+                                                    Acconsento al trattamento dei miei dati personali per la gestione dell'appuntamento.{' '}
+                                                    <Link to="/privacy-policy" target="_blank" className="text-champagne underline hover:text-champagne/80">
+                                                        Leggi l'informativa
+                                                    </Link>
+                                                </span>
+                                            </label>
+                                            {errors.gdpr && (
+                                                <p className="text-red-400 text-xs flex items-center gap-1" role="alert">
+                                                    <AlertCircle size={12} /> {errors.gdpr}
+                                                </p>
+                                            )}
                                         </div>
                                     </div>
 
@@ -350,7 +413,7 @@ export const Booking = () => {
                                             <ChevronLeft size={20} /> Indietro
                                         </button>
                                         <button
-                                            disabled={loading || !bookingData.name || !bookingData.phone || !bookingData.email}
+                                            disabled={loading || !bookingData.name || !bookingData.phone || !bookingData.email || !bookingData.gdpr_consent}
                                             onClick={handleConfirm}
                                             className="btn-magnetic bg-champagne text-obsidian px-12 py-5 rounded-full font-bold flex items-center gap-3 disabled:opacity-50"
                                         >
